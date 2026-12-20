@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "carriemod",
+  "version": "${version}",
+  "name": "Carrie White",
+  "description": "Telekinesis, a spell wheel, and Rage Mode.",
+  "authors": [],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.carriemod.fabric.CarrieModFabric"],
+    "client": ["com.example.carriemod.fabric.CarrieModFabricClient"]
+  },
+  "mixins": ["carriemod.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

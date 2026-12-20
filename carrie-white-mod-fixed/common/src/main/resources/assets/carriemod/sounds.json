@@ -1,0 +1,6 @@
+{
+  "rage.transform": {
+    "sounds": ["carriemod:rage_transform"],
+    "subtitle": "subtitles.carriemod.rage.transform"
+  }
+}

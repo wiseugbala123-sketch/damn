@@ -1,0 +1,8 @@
+{
+  "key.category.carriemod.main": "Carrie White",
+  "key.carriemod.rage": "Toggle Rage Mode",
+  "key.carriemod.wheel": "Open Spell Wheel (hold)",
+  "message.carriemod.rage.cooldown": "Rage Mode is recharging (%s s)",
+  "message.carriemod.rage.no_energy": "Not enough psychic energy for Rage Mode",
+  "subtitles.carriemod.rage.transform": "Psychic fury erupts"
+}

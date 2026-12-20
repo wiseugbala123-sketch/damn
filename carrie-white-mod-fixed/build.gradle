@@ -1,0 +1,28 @@
+// The root project is only an aggregator. It applies no plugins: Fabric Loom and NeoForge
+// ModDevGradle are applied inside :fabric and :neoforge, and the shared /common sources are
+// compiled by each of them (see their build.gradle files).
+//
+// Gradle does not require a root build.gradle in a multi-project build (settings.gradle is
+// what defines the build); this file just adds a convenient one-shot task.
+
+tasks.register('buildMods') {
+    group = 'build'
+    description = 'Builds the Fabric and NeoForge jars.'
+    dependsOn ':fabric:build', ':neoforge:build'
+}
+
+// ./gradlew collectJars  ->  build/mod-jars/carriemod-fabric-<ver>.jar + carriemod-neoforge-<ver>.jar
+tasks.register('collectJars', Copy) {
+    group = 'build'
+    description = 'Builds both mods and copies the release jars into build/mod-jars.'
+    dependsOn 'buildMods'
+    from(file('fabric/build/libs')) {
+        include '*.jar'
+        exclude '*-sources.jar'
+    }
+    from(file('neoforge/build/libs')) {
+        include '*.jar'
+        exclude '*-sources.jar'
+    }
+    into layout.buildDirectory.dir('mod-jars')
+}
